@@ -17,13 +17,13 @@ import {P256Verifier} from "./libraries/P256Verifier.sol";
 ///         same shape of update for listeners and non-listeners.
 ///
 ///         Each increment is clamped on-chain to `maxIncrementPerBatch` with `FHE.min`, so even a
-///         faulty relayer cannot push more than that many plays per rule per batch (spec section 7).
+///         faulty relayer cannot push more than that many plays per rule per batch.
 ///
-///         Device keys (spec 4.1) are registered by the attestation service and can be suspended
+///         Device keys are registered by the attestation service and can be suspended
 ///         by a guardian. In Mode B they are an audit/allow-list record; Mode A's per-play on-chain
 ///         verification is NOT implemented here, only its P-256 building block (`checkDeviceSignature`).
 contract PlayRegistry is Ownable2Step {
-    /// @notice Device tier; sets caps off-chain (spec section 8).
+    /// @notice Device tier; sets caps off-chain.
     enum Tier {
         None,
         Web,
@@ -146,7 +146,7 @@ contract PlayRegistry is Ownable2Step {
 
     // ================================================================ device keys
 
-    /// @notice Register a device key after off-chain attestation (spec 4.1). Attestor only.
+    /// @notice Register a device key after off-chain attestation. Attestor only.
     /// @param user Account the key belongs to.
     /// @param keyHash Must equal keccak256(abi.encodePacked(pubX, pubY)).
     /// @param tier Web or Native.
@@ -162,7 +162,7 @@ contract PlayRegistry is Ownable2Step {
         emit KeyRegistered(keyHash, user, tier);
     }
 
-    /// @notice Suspend a flagged key (spec section 7, layer 4). Guardian only. Irreversible in v0.1.
+    /// @notice Suspend a flagged key. Guardian only. Irreversible in v0.1.
     function suspendKey(bytes32 keyHash) external {
         if (msg.sender != guardian) revert NotGuardian();
         if (keys[keyHash].user == address(0)) revert UnknownKey(keyHash);

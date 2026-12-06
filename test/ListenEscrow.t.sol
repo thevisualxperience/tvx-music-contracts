@@ -345,7 +345,7 @@ contract ListenEscrowTest is CofheTest {
     }
 
     function test_Settle_TenthPlayLeadsToBuy() public {
-        // spec "done when": the 10th verified play leads to a buy in the next batch
+        // the 10th verified play leads to a buy in the next batch
         vm.prank(alice);
         uint256 id = escrow.setRule(TRACK, 10, 5 * USD, 50 * USD, 20_000);
         for (uint256 i; i < 9; ++i) _batch1(id, 1);

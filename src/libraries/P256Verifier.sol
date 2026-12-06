@@ -11,7 +11,7 @@ pragma solidity ^0.8.25;
 ///      so this library returns `false` (it never falls back to a Solidity verifier).
 ///      The precompile accepts high-s signatures; callers that need non-malleable signatures
 ///      (e.g. as replay keys) must use a nonce instead of the signature bytes, as PlayRegistry does.
-///      Gas: 3,450 under RIP-7212, 6,900 under EIP-7951 (spec F7).
+///      Gas: 3,450 under RIP-7212, 6,900 under EIP-7951.
 library P256Verifier {
     /// @notice Precompile address (RIP-7212 / EIP-7951).
     address internal constant PRECOMPILE = address(0x100);

@@ -19,7 +19,7 @@ import {TrackCurve} from "./TrackCurve.sol";
 ///         PlayRegistry (relayer batches). A keeper asks for an encrypted threshold check, gets the
 ///         boolean decrypted off-chain (`decryptForTx`), then calls `settle` with the Teecryptor
 ///         signature, which this contract verifies with `FHE.verifyDecryptResultSafe`.
-/// @dev Rule amounts are public in v0.1 (spec section 6). The counter is private.
+/// @dev Rule amounts are public in v0.1. The counter is private.
 ///      Counter rollover after a buy: count = FHE.select(reached, FHE.sub(count, n), count).
 ///      `FHE.sub` exists in cofhe-contracts 1.0.0, so no add-then-reset workaround
 ///      is needed. `sub` cannot underflow here: `reached` was true for an earlier snapshot of the
@@ -57,7 +57,7 @@ contract ListenEscrow is Ownable2Step, ReentrancyGuard {
     address public registry;
     /// @notice Keeper allowed to request checks and settle.
     address public keeper;
-    /// @notice Max auto-buys per track per UTC day across all users (0 = unlimited). Spec section 7.
+    /// @notice Max auto-buys per track per UTC day across all users (0 = unlimited).
     uint256 public maxAutoBuysPerTrackPerDay;
 
     /// @notice Next rule id (ids start at 1).
