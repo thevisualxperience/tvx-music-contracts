@@ -1,0 +1,17 @@
+{
+  "name": "tvx-music-contracts",
+  "private": true,
+  "version": "0.1.0",
+  "description": "TVX Music testnet contracts (Arbitrum Sepolia). Foundry project; npm is only used to fetch pinned Solidity deps.",
+  "scripts": {
+    "build": "forge build",
+    "test": "forge test"
+  },
+  "devDependencies": {
+    "@cofhe/foundry-plugin": "0.8.0",
+    "@cofhe/mock-contracts": "0.8.0",
+    "@fhenixprotocol/cofhe-contracts": "1.0.0",
+    "@openzeppelin/contracts": "5.4.0",
+    "forge-std": "github:foundry-rs/forge-std#c0f966cb111f621bfb283b2a388bc7be18953bba"
+  }
+}

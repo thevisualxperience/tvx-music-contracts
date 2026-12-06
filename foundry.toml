@@ -1,0 +1,25 @@
+[profile.default]
+src = "src"
+out = "out"
+test = "test"
+script = "script"
+libs = ["node_modules"]
+# cofhe-contracts 1.0.0 target compiler (per Fhenix Foundry plugin docs).
+solc_version = "0.8.25"
+evm_version = "cancun"
+auto_detect_remappings = false
+# TEST-ONLY: CoFHE mocks exceed EIP-170 (24 KB) and the escrow test contract embeds every
+# contract's creation code (~102 KB). Production contracts stay < 24 KB (check: forge build --sizes).
+code_size_limit = 200000
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+
+[fuzz]
+runs = 1000
+
+[rpc_endpoints]
+arbitrum_sepolia = "${ARBITRUM_SEPOLIA_RPC_URL}"
+
+[lint]
+lint_on_build = false
